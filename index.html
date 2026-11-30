@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101713">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JIJI FIT">
+<meta name="description" content="JIJI FIT — personal fitness, workout, nutrition and progress tracker.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>JIJI FIT — Personal Fitness</title>
+<style>
+:root{--bg:#0b100d;--panel:#141d17;--panel2:#1a261e;--line:#29382d;--text:#f3f7f3;--muted:#9eafa2;--green:#9be3a8;--green2:#4eb66b;--orange:#f4c27a;--red:#ff9292;--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a2a1e 0,#0b100d 52%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 calc(92px + env(safe-area-inset-bottom));min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;padding:18px 16px 24px}
+header{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 18px}.brand{font-size:13px;letter-spacing:3px;color:var(--green);font-weight:800}.brand b{color:#fff;font-size:22px;letter-spacing:1px;display:block;margin-top:3px}.date{font-size:12px;color:var(--muted);text-align:right}
+h1{font-size:27px;margin:0 0 5px;letter-spacing:-.8px}h2{font-size:18px;margin:0 0 14px}h3{font-size:14px;margin:0 0 10px}.sub{color:var(--muted);font-size:13px;line-height:1.5}
+.card{background:linear-gradient(145deg,#17231b,#111914);border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin:12px 0;box-shadow:0 10px 28px #0002}
+.hero{background:linear-gradient(135deg,#1b3825,#14251b 70%);border-color:#31563b;padding:20px}.hero-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.target{font-size:12px;color:#c5dfcb}.big{font-size:36px;font-weight:850;letter-spacing:-1.8px;margin:4px 0}.big small{font-size:15px;color:#c5dfcb;letter-spacing:0}.pill{display:inline-flex;padding:6px 10px;border:1px solid #42634b;border-radius:99px;color:var(--green);font-size:11px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#0e1711a8;border:1px solid #34503a;border-radius:15px;padding:12px}.stat label{display:block;color:#c0d3c3;font-size:11px}.stat strong{font-size:21px;display:block;margin-top:4px}.stat span{font-size:11px;color:#b0c3b4}
+.progress{height:9px;background:#26372a;border-radius:99px;overflow:hidden;margin:10px 0 7px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#55b971,#b2efb7);border-radius:99px;transition:width .25s}
+.tabs{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:#101812ed;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:5px}.tabs button{flex:1;max-width:150px;background:transparent;border:0;color:var(--muted);padding:8px 2px;border-radius:13px;font-size:10px}.tabs button span{display:block;font-size:19px;margin-bottom:3px}.tabs button.active{background:#213b29;color:var(--green);font-weight:800}
+.page{display:none}.page.active{display:block}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:var(--muted)}.small{font-size:12px}.tag{font-size:10px;padding:5px 8px;border-radius:99px;background:#24382a;color:var(--green);white-space:nowrap}
+.item{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item input[type=checkbox]{width:19px;height:19px;accent-color:var(--green2);margin:1px 0 0}.item b{font-size:13px}.item p{font-size:12px;color:var(--muted);margin:4px 0 0;line-height:1.4}
+.btn{border:0;border-radius:12px;background:var(--green);color:#102016;padding:11px 14px;font-size:13px;font-weight:800}.btn.secondary{background:#26372a;color:var(--text);border:1px solid var(--line)}.btn.danger{background:#422626;color:#ffd0d0}.btn.full{width:100%}.btn:active{transform:scale(.98)}
+input,select,textarea{background:#0d1510;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:11px;width:100%;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--green2)}label.field{font-size:12px;color:var(--muted);display:block;margin:10px 0 6px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.meal{padding:12px;background:#101a13;border:1px solid var(--line);border-radius:14px;margin:9px 0}.meal h3{margin:0 0 5px}.meal p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}.kcal{color:var(--green);font-weight:800;font-size:12px}
+.waterbtn{border:1px solid var(--line);background:#17251b;color:var(--green);border-radius:11px;padding:10px 13px;font-weight:700}
+.log{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.log:last-child{border:0}
+.notice{border-left:3px solid var(--orange);background:#2b2417;padding:12px;border-radius:8px;color:#e9d7b7;font-size:12px;line-height:1.5;margin:12px 0}
+canvas{width:100%;height:180px;display:block}
+footer{text-align:center;color:#718276;font-size:10px;padding:18px}
+@media(min-width:600px){.app{padding:28px 24px}.grid.three{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">JIJI <b>FIT</b></div><div class="date" id="today"></div></header>
+<main>
+<section class="page active" id="dashboard">
+ <h1>Let’s build your strength.</h1><div class="sub">Satu langkah kecil setiap hari. Konsisten, bukan ekstrem.</div>
+ <div class="card hero">
+  <div class="hero-top"><div><div class="target">CURRENT WEIGHT</div><div class="big"><span id="heroWeight">80.45</span><small> kg</small></div><div class="target">Target: 70.0 kg</div></div><div class="pill">YOUR JOURNEY</div></div>
+  <div class="progress"><i id="weightProgress"></i></div><div class="row small"><span id="lostText">0.00 kg lost from start</span><span id="remainingText">10.45 kg to go</span></div>
+ </div>
+ <div class="grid three">
+  <div class="card stat"><label>CALORIE GUIDE</label><strong>2,000</strong><span>kcal / day*</span></div>
+  <div class="card stat"><label>PROTEIN GOAL</label><strong>130g</strong><span>daily guide</span></div>
+  <div class="card stat"><label>WATER GUIDE</label><strong>2.5L</strong><span>adjust to sweat</span></div>
+ </div>
+ <div class="card"><div class="row"><h2>Today’s checklist</h2><span class="tag" id="checkCount">0 / 5</span></div><div id="dailyChecks"></div><div class="progress"><i id="checkProgress"></i></div><div class="small muted">Checklist resets each calendar day on this device.</div></div>
+ <div class="card"><h2>Your weekly plan</h2><div id="weekPlan"></div></div>
+ <div class="notice">Kalori 2,000 kcal ialah anggaran permulaan, bukan preskripsi. Laraskan berdasarkan trend berat, tenaga dan aktiviti. Berhenti bersenam jika pening atau sakit kepala luar biasa.</div>
+</section>
+<section class="page" id="workout">
+ <h1>Workout plan</h1><div class="sub">Beginner · Home workout · Dumbbell 5kg jika sesuai</div>
+ <div class="card"><div class="row"><h2>Full Body A</h2><span class="tag">Mon / Fri</span></div><div id="planA"></div></div>
+ <div class="card"><div class="row"><h2>Full Body B</h2><span class="tag">Wed</span></div><div id="planB"></div></div>
+ <div class="card"><div class="row"><h2>Cardio</h2><span class="tag">Tue / Sat</span></div><p class="sub">5 min warm-up walk · 15 min easy walk/jog intervals · 5 min cool-down. Boleh buat selepas kerja jika masih segar; jika mengganggu tidur, buat lebih awal atau rehat.</p></div>
+ <div class="notice">Mulakan dengan 2 set jika baru bermula. Rehat 60–90 saat. Pastikan teknik betul. Jangan paksa jika sakit, pening atau sakit kepala muncul.</div>
+</section>
+<section class="page" id="nutrition">
+ <h1>Nutrition planner</h1><div class="sub">Makanan biasa Malaysia · portion boleh diubah mengikut keperluan.</div>
+ <div class="card"><h2>Daily targets</h2><div class="grid"><div class="stat"><label>CALORIES*</label><strong>2,000</strong><span>kcal</span></div><div class="stat"><label>PROTEIN</label><strong>120–140g</strong><span>per day</span></div><div class="stat"><label>FAT GUIDE</label><strong>55–65g</strong><span>per day</span></div><div class="stat"><label>CARBS GUIDE</label><strong>210–240g</strong><span>per day</span></div></div></div>
+ <div class="card"><h2>Sample meal plan</h2>
+  <div class="meal"><div class="row"><h3>8:15 AM · Breakfast</h3><span class="kcal">~400 kcal</span></div><p>2 telur, 2 keping roti wholemeal, 1 pisang. Anggaran protein 22g.</p></div>
+  <div class="meal"><div class="row"><h3>11:00 AM · Lunch</h3><span class="kcal">~550 kcal</span></div><p>Nasi 1 cawan, ayam panggang 150g, sayur dan buah. Anggaran protein 40–45g.</p></div>
+  <div class="meal"><div class="row"><h3>4:30 PM · Snack</h3><span class="kcal">~200 kcal</span></div><p>Greek yogurt dan buah. Anggaran protein 15g.</p></div>
+  <div class="meal"><div class="row"><h3>9:45 PM · Dinner</h3><span class="kcal">~550 kcal</span></div><p>Nasi 1 cawan, ikan 150g, sayur dan sup. Anggaran protein 35–40g.</p></div>
+  <div class="meal"><div class="row"><h3>11:30 PM · Optional snack</h3><span class="kcal">~200–250 kcal</span></div><p>Susu rendah lemak dan telur rebus jika masih lapar atau protein belum cukup.</p></div>
+ </div>
+ <div class="card"><div class="row"><h2>Water tracker</h2><b id="waterValue" style="color:var(--green)">0 / 2.5 L</b></div><div class="progress"><i id="waterProgress"></i></div><div class="row"><button class="waterbtn" id="addWater">+ 250 ml</button><button class="btn secondary" id="resetWater">Reset day</button></div></div>
+ <div class="notice">Menu ini contoh sahaja. Kalori dan protein sebenar berubah ikut jenama, berat portion, minyak dan cara masak. Minum ikut dahaga, cuaca dan peluh; jangan paksa jumlah air yang berlebihan.</div>
+</section>
+<section class="page" id="progress">
+ <h1>Progress journal</h1><div class="sub">Rekod berat pada waktu pagi, selepas ke tandas dan sebelum makan jika boleh.</div>
+ <div class="card"><h2>Log your weight</h2><label class="field" for="weightInput">Weight (kg)</label><div class="formrow"><input id="weightInput" type="number" min="35" max="250" step=".05" value="80.45"><button class="btn" id="saveWeight">Save entry</button></div><p class="small muted" id="weightMessage">Starting weight: 80.45 kg</p></div>
+ <div class="card"><h2>Weight trend</h2><canvas id="chart" width="650" height="220"></canvas><div id="weightHistory"></div></div>
+ <div class="card"><h2>Weekly reflection</h2><label class="field" for="waistInput">Waist measurement (cm) — optional</label><input id="waistInput" type="number" placeholder="Contoh: 90"><label class="field" for="notesInput">How did this week go?</label><textarea id="notesInput" rows="3" placeholder="Workout, energy, sleep, meals..."></textarea><button class="btn full" id="saveNote" style="margin-top:10px">Save reflection</button><p class="small muted" id="noteMessage"></p></div>
+ </section>
+<section class="page" id="settings">
+ <h1>Your profile</h1><div class="sub">Edit maklumat dan sasaran anda.</div>
+ <div class="card"><h2>Profile details</h2><div class="formrow"><div><label class="field">Age</label><input id="ageInput" type="number" value="22"></div><div><label class="field">Height (cm)</label><input id="heightInput" type="number" value="175"></div></div><label class="field">Biological sex (for calorie estimate)</label><select id="sexInput"><option value="">Not specified</option><option value="male">Male</option><option value="female">Female</option></select><div class="formrow"><div><label class="field">Work starts</label><input id="workStart" value="13:30"></div><div><label class="field">Work ends</label><input id="workEnd" value="21:30"></div></div><label class="field">Work days per week</label><select id="workDays"><option>5</option><option selected>6</option><option>7</option></select><label class="field">Usual bedtime</label><input id="bedtime" value="01:00"><button class="btn full" id="saveProfile" style="margin-top:13px">Save profile</button><p class="small muted" id="profileMessage"></p></div>
+ <div class="card"><h2>App data</h2><p class="sub">Data disimpan secara lokal dalam browser pada peranti ini. Ia tidak disegerakkan ke telefon lain atau cloud.</p><button class="btn secondary full" id="exportData">Export my data (JSON)</button><button class="btn danger full" id="clearData" style="margin-top:9px">Reset all app data</button></div>
+ <div class="notice">Untuk anggaran kalori lebih tepat, jantina biologi dan tahap aktiviti diperlukan. Jika ada keadaan kesihatan, ubat, atau simptom semasa bersenam, dapatkan nasihat profesional kesihatan sebelum memulakan program.</div>
+</section>
+</main>
+<footer>JIJI FIT · BUILD CONSISTENCY, NOT EXTREMES</footer>
+</div>
+<nav class="tabs">
+ <button class="active" data-page="dashboard"><span>⌂</span>Home</button>
+ <button data-page="workout"><span>🏋️</span>Workout</button>
+ <button data-page="nutrition"><span>🥗</span>Nutrition</button>
+ <button data-page="progress"><span>📈</span>Progress</button>
+ <button data-page="settings"><span>⚙️</span>Profile</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='jijiFitPWA_v1';
+const initial={weight:80.45,startWeight:80.45,history:[{weight:80.45,date:new Date().toISOString().slice(0,10)}],water:0,waterDate:new Date().toISOString().slice(0,10),checks:{},notes:[],profile:{age:22,height:175,sex:'',workStart:'13:30',workEnd:'21:30',workDays:6,bedtime:'01:00'}};
+let data;
+try{data={...initial,...JSON.parse(localStorage.getItem(KEY)||'{}')};data.profile={...initial.profile,...(data.profile||{})}}catch(e){data=structuredClone(initial)}
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function today(){return new Date().toISOString().slice(0,10)}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('today').textContent=new Date().toLocaleDateString('ms-MY',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const weekly=[['Isnin','Full Body A','Strength'],['Selasa','Easy cardio','20–25 min'],['Rabu','Full Body B','Strength'],['Khamis','Recovery','Rest'],['Jumaat','Full Body A','Strength'],['Sabtu','Easy cardio','20–25 min'],['Ahad','Rest','Recovery']];
+$('weekPlan').innerHTML=weekly.map(x=>`<div class="log"><span>${x[0]} · ${x[1]}</span><span class="tag">${x[2]}</span></div>`).join('');
+const A=[['Bodyweight squat','2–3 × 8–12','Paha dan glutes'],['Incline / knee push-up','2–3 × 6–10','Dada, bahu, triceps'],['One-arm dumbbell row','2–3 × 10 setiap sisi','Belakang'],['Glute bridge','2–3 × 12','Glutes'],['Dumbbell curl','2 × 10–12','Biceps'],['Plank','2 × 15–25 saat','Core']];
+const B=[['Reverse lunge','2 × 8 setiap kaki','Kaki'],['Dumbbell floor press','2–3 × 8–12','Dada'],['One-arm dumbbell row','2–3 × 10 setiap sisi','Belakang'],['Dumbbell Romanian deadlift','2 × 10','Hamstring dan glutes'],['Lateral raise','2 × 10–12','Bahu'],['Dead bug','2 × 8 setiap sisi','Core']];
+function exerciseHTML(arr){return arr.map(x=>`<div class="item"><div style="flex:1"><b>${x[0]}</b><p>${x[2]}</p></div><span class="tag">${x[1]}</span></div>`).join('')}
+$('planA').innerHTML=exerciseHTML(A);$('planB').innerHTML=exerciseHTML(B);
+const daily=['Hydrate regularly','Protein with main meals','Do planned movement or recovery','Eat balanced meals','Allow enough sleep'];
+function renderChecks(){let key=today();if(!data.checks[key])data.checks[key]=[];$('dailyChecks').innerHTML=daily.map((t,i)=>`<label class="item"><input type="checkbox" data-check="${i}" ${data.checks[key].includes(i)?'checked':''}><div><b>${t}</b></div></label>`).join('');let n=data.checks[key].length;$('checkCount').textContent=n+' / 5';$('checkProgress').style.width=n*20+'%'}
+$('dailyChecks').addEventListener('change',e=>{if(e.target.dataset.check!==undefined){let a=data.checks[today()],i=+e.target.dataset.check;a.includes(i)?data.checks[today()]=a.filter(v=>v!==i):a.push(i);save();renderChecks()}});
+function renderWeight(){let lost=data.startWeight-data.weight,remaining=data.weight-70,p=Math.max(0,Math.min(100,lost/(data.startWeight-70)*100));$('heroWeight').textContent=data.weight.toFixed(2);$('weightProgress').style.width=p+'%';$('lostText').textContent=(lost>=0?lost.toFixed(2)+' kg lost':Math.abs(lost).toFixed(2)+' kg above start');$('remainingText').textContent=remaining>0?remaining.toFixed(2)+' kg to go':'Target reached';$('weightInput').value=data.weight.toFixed(2);$('weightHistory').innerHTML=[...data.history].reverse().map(x=>`<div class="log"><span>${escapeHTML(x.date)}</span><b>${Number(x.weight).toFixed(2)} kg</b></div>`).join('');drawChart()}
+$('saveWeight').onclick=()=>{let w=Number($('weightInput').value);if(!w||w<35||w>250){$('weightMessage').textContent='Enter a valid weight.';return}data.weight=w;data.history.push({weight:w,date:today()});save();renderWeight();$('weightMessage').textContent='Weight entry saved on this device.'};
+function drawChart(){let c=$('chart'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);let vals=data.history.slice(-12).map(x=>Number(x.weight));if(!vals.length)return;let min=Math.min(...vals,70)-1,max=Math.max(...vals,80.45)+1;ctx.strokeStyle='#34483a';ctx.lineWidth=1;for(let i=0;i<4;i++){let y=15+i*(h-35)/3;ctx.beginPath();ctx.moveTo(30,y);ctx.lineTo(w-10,y);ctx.stroke()}if(vals.length===1){ctx.fillStyle='#9be3a8';ctx.beginPath();ctx.arc(w/2,h/2,5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#b7c9ba';ctx.font='13px sans-serif';ctx.fillText(vals[0].toFixed(2)+' kg',w/2+12,h/2+4);return}ctx.strokeStyle='#9be3a8';ctx.lineWidth=3;ctx.beginPath();vals.forEach((v,i)=>{let x=30+i*(w-45)/(vals.length-1),y=15+(max-v)*(h-35)/(max-min);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();vals.forEach((v,i)=>{let x=30+i*(w-45)/(vals.length-1),y=15+(max-v)*(h-35)/(max-min);ctx.fillStyle='#9be3a8';ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fill()})}
+function renderWater(){if(data.waterDate!==today()){data.water=0;data.waterDate=today();save()}$('waterValue').textContent=(data.water/1000).toFixed(2)+' / 2.5 L';$('waterProgress').style.width=Math.min(100,data.water/2500*100)+'%'}
+$('addWater').onclick=()=>{data.water=Math.min(6000,data.water+250);save();renderWater()};$('resetWater').onclick=()=>{data.water=0;save();renderWater()};
+$('saveNote').onclick=()=>{data.notes.push({date:today(),waist:$('waistInput').value,note:$('notesInput').value});save();$('noteMessage').textContent='Reflection saved on this device.'};
+function fillProfile(){let p=data.profile;$('ageInput').value=p.age;$('heightInput').value=p.height;$('sexInput').value=p.sex;$('workStart').value=p.workStart;$('workEnd').value=p.workEnd;$('workDays').value=p.workDays;$('bedtime').value=p.bedtime}
+$('saveProfile').onclick=()=>{data.profile={age:+$('ageInput').value,height:+$('heightInput').value,sex:$('sexInput').value,workStart:$('workStart').value,workEnd:$('workEnd').value,workDays:+$('workDays').value,bedtime:$('bedtime').value};save();$('profileMessage').textContent='Profile saved.'};
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='jiji-fit-data.json';a.click();URL.revokeObjectURL(url)};
+$('clearData').onclick=()=>{if(confirm('Reset all JIJI FIT data on this device?')){localStorage.removeItem(KEY);location.reload()}};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.page));window.scrollTo({top:0,behavior:'smooth'})});
+fillProfile();renderChecks();renderWeight();renderWater();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>

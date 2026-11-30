@@ -1,0 +1,9 @@
+{
+  "name": "JIJI FIT — Personal Fitness Tracker",
+  "short_name": "JIJI FIT",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b100d",
+  "theme_color": "#101713",
+  "description": "Personal workout, nutrition and progress tracker."
+}
